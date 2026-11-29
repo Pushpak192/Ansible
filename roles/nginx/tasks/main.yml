@@ -1,0 +1,25 @@
+---
+- name: Install nginx
+  ansible.builtin.dnf:
+    name: "{{ nginx_package }}"
+    state: present
+
+- name: Start and enable nginx
+  ansible.builtin.service:
+    name: "{{ nginx_package }}"
+    state: started
+    enabled: yes
+
+- name: Deploy website
+  ansible.builtin.copy:
+    content: |
+      <html>
+      <head>
+          <title>Ansible Practice</title>
+      </head>
+      <body>
+          <h1>{{ website_content }}</h1>
+      </body>
+      </html>
+    dest: "{{ website_path }}"
+    mode: '0644'

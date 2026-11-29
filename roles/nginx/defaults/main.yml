@@ -1,0 +1,5 @@
+---
+# defaults file for roles/nginx
+nginx_package: nginx
+website_path: /usr/share/nginx/html/index.html
+website_content: Deployed using Ansible Role
